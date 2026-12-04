@@ -1,0 +1,13 @@
+﻿pair_type,metric,value
+positive,count,10
+positive,mean,0.7821885949234447
+positive,std,0.016832260854247667
+positive,min,0.7432069348686499
+positive,max,0.8118860853302682
+positive,median,0.779807007819031
+negative,count,90
+negative,mean,0.5475196686240218
+negative,std,0.04621822234341249
+negative,min,0.42155503101199027
+negative,max,0.6789444795790528
+negative,median,0.5455753306848126

@@ -1,0 +1,11 @@
+﻿sample_index,article_id,token_count,mismatch_count,consistency_rate,passed
+0,n24_01dd13ff-83c5-58ce-a321-018c6ae986e5,77,0,1.0,True
+1,n24_0001e992-dc11-5150-88f8-950f63d314c1,77,0,1.0,True
+2,n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11,77,0,1.0,True
+3,n24_004e0475-5158-5a31-b045-b22dd52f5fbd,77,0,1.0,True
+4,n24_0765c4df-9090-5263-89d6-609b7c035f9d,77,0,1.0,True
+5,n24_0008f3ae-3f53-53e7-8439-163c0024c186,77,0,1.0,True
+6,n24_013f8125-c120-525a-89c1-e12d6ae07bc6,77,0,1.0,True
+7,n24_017ea726-ccc3-5ace-840d-11dac408bbea,77,0,1.0,True
+8,n24_020d509f-5f3d-5715-8d16-acafa9d4a034,77,0,1.0,True
+9,n24_03abf0c4-9202-55fc-abf2-2e2f3427b322,77,0,1.0,True

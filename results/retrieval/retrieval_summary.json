@@ -1,0 +1,65 @@
+{
+    "experiment": "Bidirectional Retrieval Evaluation",
+    "dataset": "Official curated demo",
+    "sample_count": 10,
+    "embedding_dimension": 512,
+    "numpy_version": "2.4.4",
+    "ground_truth": "Same-index paired article",
+    "tie_policy": "Stable candidate index order",
+    "text_to_image": {
+        "Recall@1": 1.0,
+        "Recall@5": 1.0,
+        "Recall@10": 1.0,
+        "MRR": 1.0,
+        "Mean Rank": 1.0,
+        "Median Rank": 1.0,
+        "Best Rank": 1,
+        "Worst Rank": 1,
+        "Queries": 10
+    },
+    "image_to_text": {
+        "Recall@1": 1.0,
+        "Recall@5": 1.0,
+        "Recall@10": 1.0,
+        "MRR": 1.0,
+        "Mean Rank": 1.0,
+        "Median Rank": 1.0,
+        "Best Rank": 1,
+        "Worst Rank": 1,
+        "Queries": 10
+    },
+    "positive_similarity": {
+        "count": 10,
+        "mean": 0.7821885949234447,
+        "std": 0.016832260854247667,
+        "min": 0.7432069348686499,
+        "max": 0.8118860853302682,
+        "median": 0.779807007819031
+    },
+    "negative_similarity": {
+        "count": 90,
+        "mean": 0.5475196686240218,
+        "std": 0.04621822234341249,
+        "min": 0.42155503101199027,
+        "max": 0.6789444795790528,
+        "median": 0.5455753306848126
+    },
+    "similarity_gap": 0.23466892629942293,
+    "loading_and_encoding_seconds": 122.14390840000124,
+    "retrieval_benchmark": {
+        "repeats": 100,
+        "matrix_mean_ms": 0.021187000966165215,
+        "matrix_std_ms": 0.013760709474891195,
+        "t2i_ranking_mean_ms": 0.029418999911285937,
+        "t2i_ranking_std_ms": 0.037647265446728126,
+        "i2t_ranking_mean_ms": 0.024005998275242746,
+        "i2t_ranking_std_ms": 0.02913814139295546
+    },
+    "elapsed_seconds": 122.41973239998333,
+    "limitations": [
+        "Curated demo, not full dataset accuracy.",
+        "Only same-index pairs are treated as relevant.",
+        "Recall@10 is trivial for ten candidates.",
+        "Ranking benchmark excludes model encoding."
+    ]
+}

@@ -1,0 +1,74 @@
+# ==============================
+# Python cache
+# ==============================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# ==============================
+# Virtual environments
+# ==============================
+.venv/
+venv/
+env/
+
+# ==============================
+# IDE and operating system
+# ==============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# ==============================
+# Model weights
+# ==============================
+/openclip.npz
+*.pth
+*.pt
+*.ckpt
+
+# ==============================
+# Local datasets
+# ==============================
+/data.csv
+/raw/
+/extended_data/
+/demo_data/images/
+/demo_data/reference.npz
+/demo_data/data.csv
+/demo_data/cases.json
+
+# ==============================
+# Local retrieval outputs
+# ==============================
+/results/official/
+/results/extended/
+/results/image/
+/results/text/
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.zip
+*.log
+*.bak
+
+# ==============================
+# LaTeX temporary files
+# ==============================
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.lof
+*.lot
+/docs/teacher_README.md

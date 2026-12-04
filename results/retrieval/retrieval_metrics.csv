@@ -1,0 +1,19 @@
+﻿direction,metric,value
+T2I,Recall@1,1.0
+T2I,Recall@5,1.0
+T2I,Recall@10,1.0
+T2I,MRR,1.0
+T2I,Mean Rank,1.0
+T2I,Median Rank,1.0
+T2I,Best Rank,1
+T2I,Worst Rank,1
+T2I,Queries,10
+I2T,Recall@1,1.0
+I2T,Recall@5,1.0
+I2T,Recall@10,1.0
+I2T,MRR,1.0
+I2T,Mean Rank,1.0
+I2T,Median Rank,1.0
+I2T,Best Rank,1
+I2T,Worst Rank,1
+I2T,Queries,10

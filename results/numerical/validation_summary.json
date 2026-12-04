@@ -1,0 +1,83 @@
+{
+    "image": {
+        "max_absolute_error": 4.12575900554657e-07,
+        "mean_absolute_error": 5.966782934407888e-08,
+        "rmse": 7.792123406757028e-08,
+        "rtol": 0.0005,
+        "atol": 5e-05,
+        "element_count": 5120,
+        "within_tolerance_count": 5120,
+        "all_finite": true,
+        "allclose": true
+    },
+    "text": {
+        "max_absolute_error": 2.7567148208618164e-07,
+        "mean_absolute_error": 4.4427997947238396e-08,
+        "rmse": 5.6327651125785456e-08,
+        "rtol": 0.0005,
+        "atol": 5e-05,
+        "element_count": 5120,
+        "within_tolerance_count": 5120,
+        "all_finite": true,
+        "allclose": true
+    },
+    "image_norm": {
+        "minimum": 0.99999995808296,
+        "maximum": 1.0000000840271634,
+        "mean": 1.0000000047784294,
+        "max_deviation": 8.40271634494627e-08,
+        "tolerance": 1e-05,
+        "passed": true
+    },
+    "text_norm": {
+        "minimum": 0.9999999473903342,
+        "maximum": 1.0000000260432889,
+        "mean": 0.9999999875276441,
+        "max_deviation": 5.260966584597071e-08,
+        "tolerance": 1e-05,
+        "passed": true
+    },
+    "tokens": {
+        "shape": [
+            10,
+            77
+        ],
+        "dtype": "int64",
+        "reference_dtype": "int64",
+        "total_tokens": 770,
+        "mismatch_count": 0,
+        "consistency_rate": 1.0,
+        "passed": true
+    },
+    "image_cosine": {
+        "minimum": 0.9999999999961637,
+        "maximum": 0.999999999999097,
+        "mean": 0.9999999999984484
+    },
+    "text_cosine": {
+        "minimum": 0.9999999999988365,
+        "maximum": 0.9999999999994988,
+        "mean": 0.9999999999991885
+    },
+    "clip_loss": {
+        "actual": 1.2921942248535493e-05,
+        "reference_embedding_loss": 1.2921942248535493e-05,
+        "absolute_difference": 0.0,
+        "finite": true,
+        "non_negative": true,
+        "passed": true
+    },
+    "sample_count": 10,
+    "image_shape": [
+        10,
+        512
+    ],
+    "text_shape": [
+        10,
+        512
+    ],
+    "numpy_version": "2.4.4",
+    "overall_passed": true,
+    "elapsed_seconds": 21.494169199984754,
+    "scope": "Official curated demo samples only; not full-dataset retrieval accuracy."
+}
