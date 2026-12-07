@@ -26,7 +26,6 @@ __MACOSX/
 # ==============================
 # Model weights
 # ==============================
-/openclip.npz
 *.pth
 *.pt
 *.ckpt
@@ -37,10 +36,7 @@ __MACOSX/
 /data.csv
 /raw/
 /extended_data/
-/demo_data/images/
-/demo_data/reference.npz
 /demo_data/data.csv
-/demo_data/cases.json
 
 # ==============================
 # Local retrieval outputs
