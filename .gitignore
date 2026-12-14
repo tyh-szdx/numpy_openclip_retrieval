@@ -40,11 +40,11 @@ __MACOSX/
 
 # ==============================
 # Local retrieval outputs
-# ==============================
 /results/official/
 /results/extended/
 /results/image/
 /results/text/
+/results/manual/
 
 # ==============================
 # Temporary files
