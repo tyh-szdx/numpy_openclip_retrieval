@@ -250,9 +250,18 @@ demo_data/images/
 | text_embeddings | (10, 512) |
 | tokens | (10, 77) |
 
-教师提供的 data.csv 包含 20,000 条新闻相关元数据记录，包括图像路径、图像 URL、标题、摘要、Caption、主题及哈希校验信息。
+教师提供的 data.csv 包含 20,000 条新闻相关元数据记录，包括图像路径、图像 URL、标题、摘要、Caption、主题及哈希校验信息。该文件是元数据清单，不代表本地已经保存了全部 20,000 张原始图片。
 
-由于完整原始图像库及教师全量检索特征文件未提供或未在本地找到，本项目的正式验证基于完整可用的官方演示数据开展。
+当前项目目录中保留了 10 张官方演示图片、cases.json 和教师提供的 reference.npz。10 张图片均已依据 data.csv 中对应记录的 SHA-256 值完成校验。完整原始图像库及教师全量检索特征文件目前未提供或未在本地找到，因此本项目的正式数值验证和检索评估仍限定在这 10 组官方演示样本范围内。
+
+如需检查或恢复演示图片，可在项目根目录执行：
+
+```powershell
+python demo_data/rebuild.py --help
+python demo_data/rebuild.py
+```
+
+`demo_data/rebuild.py` 的当前版本只恢复缺失的演示图片，并使用 `data.csv` 中的 SHA-256 值进行完整性校验；它会保留已有的 `demo_data/cases.json` 和 `demo_data/reference.npz`，不会重新生成或覆盖这两个文件。正常情况下，已有的 10 张图片均通过校验时，脚本不会重新下载图片。
 
 ## 6. 快速开始
 
@@ -264,7 +273,7 @@ demo_data/images/
 python test.py --check
 ```
 
-该命令验证图像特征、文本特征、Token 序列、CLIP Loss 以及教师提供的双向检索样例。
+该命令验证图像特征、文本特征、Token 序列、CLIP Loss 以及教师提供的双向检索样例。当前验证集为 10 组官方精选样例（Text-to-Image 5 组、Image-to-Text 5 组），通过结果不代表完整数据集准确率。
 
 ### 6.2 文本检索图像
 

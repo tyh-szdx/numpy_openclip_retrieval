@@ -1,36 +1,69 @@
-﻿# Environment Configuration
+﻿# 环境配置与运行验证
 
-## Operating Environment
+## 1. 运行环境
 
-| Component | Version |
+本项目在以下环境中完成开发与测试。
+
+| 项目 | 实际版本 |
 |---|---|
-| Operating System | Windows 11 (Build 26200) |
-| Architecture | AMD64 |
+| 操作系统 | Windows 11 |
 | Python | 3.14.1 |
-| pip | 26.3 |
 | NumPy | 2.4.4 |
 | Pillow | 12.2.0 |
-| imageio | 2.37.3 (installed, not required by core code) |
+| CPU 架构 | AMD64 |
 
-## Installation
+## 2. 依赖安装
 
+项目运行所需的第三方依赖记录在 requirements.txt 中。
+
+安装命令：
+
+```bash
 python -m pip install -r requirements.txt
+```
 
-## Implementation Constraints
+当前核心依赖：
 
-The core OpenCLIP inference pipeline is implemented
-using NumPy. Pillow is used for image preprocessing.
+- NumPy 2.4.4：负责模型参数运算、矩阵计算及 Transformer 前向推理。
+- Pillow 12.2.0：负责图像读取、尺寸调整及预处理。
 
-PyTorch, TensorFlow, OpenCLIP and SciPy are not
-imported by the six core Python modules.
+其他功能使用 Python 标准库实现。
 
-## Verified Results
+## 3. 实现环境与技术约束
 
-- Python syntax check: PASS
-- Teacher FP32 reference comparison: PASS
-- Text-to-image retrieval: 5/5 PASS
-- Image-to-text retrieval: 5/5 PASS
-- Symmetric CLIP loss: 1.2921942248535493e-05
+本项目使用 NumPy 实现 OpenCLIP ViT-B-32 图像编码器与文本编码器的前向推理。
 
-The retrieval results are based on 10 curated examples
-with 10 candidates, not full-dataset accuracy.
+Pillow 用于图像预处理，Python 标准库用于文本处理、文件操作及数据读取。
+
+六个核心 Python 模块不依赖以下框架：
+
+- PyTorch
+- TensorFlow
+- OpenCLIP
+- SciPy
+
+模型推理过程由 NumPy 完成，不调用上述框架执行模型前向计算。
+
+## 4. 实验验证结果
+
+在当前运行环境下，已完成以下验证：
+
+| 验证项目 | 实验结果 |
+|---|---|
+| Python 语法检查 | PASS |
+| 图像特征与教师 FP32 参考结果对比 | PASS |
+| 文本特征与教师 FP32 参考结果对比 | PASS |
+| Token 序列一致性 | PASS |
+| Text-to-Image 检索 | 5/5 PASS |
+| Image-to-Text 检索 | 5/5 PASS |
+| Symmetric CLIP Loss | 1.2921942248535493e-05 |
+
+## 5. 实验数据范围说明
+
+上述数值验证和检索测试基于 10 组官方演示图文配对样本及对应候选集合。
+
+全部 10 组预设检索案例通过，但该结果不代表完整数据集的检索准确率，也不能直接用于推断模型的泛化性能。
+
+项目中的 data.csv 保存了 20,000 条元数据记录，但完整原始图像库及教师全量检索特征尚未完成恢复和验证。
+
+因此，本项目目前仅对官方演示数据范围内的数值一致性与双向检索功能作出验证。

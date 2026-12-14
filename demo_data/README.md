@@ -1,21 +1,54 @@
-# Retrieval demo data
+# 官方演示数据说明
 
-Five text-to-image and five image-to-text cases share ten local images and their caption+headline text. The cases are curated fine-tuned-model successes, not a full-dataset accuracy estimate. `test.py` calculates its own NumPy embeddings after the exercises are completed; `reference.npz` is an independent teacher FP32 reference.
+## 1. 数据组成
 
-`data.csv` preserves the ten source records, original URLs and image hashes. `rebuild.py` restores all generated demo files without running the unfinished student encoder.
+本目录保存项目用于官方演示和数值验证的 10 组图文样本：
 
-From the enclosing student directory:
+- `images/`：10 张官方演示图片；
+- `cases.json`：5 组文本检索图像案例和 5 组图像检索文本案例；
+- `reference.npz`：教师提供的独立 FP32 参考结果；
+- `rebuild.py`：演示图片检查与缺失图片恢复脚本。
+
+这 10 组样本是经过整理的演示案例，不是完整数据集，也不能用于推断模型在完整数据集上的准确率或泛化性能。
+
+## 2. 数据来源与完整性
+
+项目根目录中的 `data.csv` 保存 20,000 条新闻相关元数据记录，包括文章 ID、原始页面 URL、图片 URL、标题、Caption、图片相对路径及图片 SHA-256 值。
+
+`data.csv` 是元数据清单，不代表本地已经拥有全部 20,000 张原始图片。当前项目仅保留并使用其中 10 张官方演示图片。
+
+演示图片应与 `data.csv` 对应记录中的 `image_sha256` 完全一致。恢复脚本会逐张校验 SHA-256；如果校验失败，会报告具体文件并停止，避免将不完整或错误的图片作为有效演示数据。
+
+## 3. 检查与恢复演示图片
+
+在项目根目录执行：
 
 ```powershell
+python demo_data/rebuild.py --help
 python demo_data/rebuild.py
 ```
 
-Missing images are downloaded and converted to the original 512-pixel/JPEG format, then checked against the CSV SHA-256. Cases are reconstructed from CSV order. The independent reference is restored from `openclip_teacher/runs/current/demo_reference.npz`.
+脚本会读取项目根目录的 `data.csv`，检查 `demo_data/images/` 中的 10 张演示图片，并仅恢复缺失的图片。恢复完成后会再次执行 SHA-256 校验。
 
-For an already-restored dataset:
+如果本地已经有原始数据集图片，可通过 `--source-root` 指定数据集根目录。例如：
 
 ```powershell
-python demo_data/rebuild.py --source-root "C:\path\to\datasets"
+python demo_data/rebuild.py --source-root "D:\datasets"
 ```
 
-The local source folder must contain raw/images paths from the CSV. Keep data.csv and rebuild.py when deleting generated demo files; these recovery files and the teacher reference restore images, cases.json and reference.npz.
+指定的目录应包含与 `data.csv` 中 `image_path` 相对应的 `raw/images/` 路径结构。若本地文件不存在，脚本会尝试从 CSV 中记录的图片 URL 下载缺失图片。
+
+## 4. 重要保护说明
+
+当前版本的 `rebuild.py` **只恢复缺失图片**：
+
+- 已有的 `cases.json` 不会被重新生成或覆盖；
+- 已有的 `reference.npz` 不会被重新生成或覆盖；
+- 不会调用学生模型生成参考答案；
+- 每张图片均依据 `data.csv` 中的 SHA-256 值进行校验。
+
+因此，不要为了恢复演示图片而删除或覆盖已有的 `cases.json`、`reference.npz`。这两个文件是当前官方演示验证所需的现有资源。
+
+## 5. 验证范围
+
+`python test.py --check` 使用当前 10 组演示样本进行教师参考特征比较和双向检索案例验证。测试通过说明当前实现与教师参考结果在这组样本上保持一致，不代表完整 20,000 条元数据对应的图像库已恢复，也不代表完整图库检索已经完成。
