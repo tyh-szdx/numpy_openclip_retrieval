@@ -78,6 +78,6 @@
     ],
     "numpy_version": "2.4.4",
     "overall_passed": true,
-    "elapsed_seconds": 21.494169199984754,
+    "elapsed_seconds": 12.592813399998704,
     "scope": "Official curated demo samples only; not full-dataset retrieval accuracy."
 }

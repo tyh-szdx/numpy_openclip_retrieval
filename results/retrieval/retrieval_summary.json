@@ -45,17 +45,17 @@
         "median": 0.5455753306848126
     },
     "similarity_gap": 0.23466892629942293,
-    "loading_and_encoding_seconds": 122.14390840000124,
+    "loading_and_encoding_seconds": 80.50568390000262,
     "retrieval_benchmark": {
         "repeats": 100,
-        "matrix_mean_ms": 0.021187000966165215,
-        "matrix_std_ms": 0.013760709474891195,
-        "t2i_ranking_mean_ms": 0.029418999911285937,
-        "t2i_ranking_std_ms": 0.037647265446728126,
-        "i2t_ranking_mean_ms": 0.024005998275242746,
-        "i2t_ranking_std_ms": 0.02913814139295546
+        "matrix_mean_ms": 0.037764998560305685,
+        "matrix_std_ms": 0.043186791013865376,
+        "t2i_ranking_mean_ms": 0.05074899992905557,
+        "t2i_ranking_std_ms": 0.03787269958755254,
+        "i2t_ranking_mean_ms": 0.036349000001791865,
+        "i2t_ranking_std_ms": 0.01627814147923326
     },
-    "elapsed_seconds": 122.41973239998333,
+    "elapsed_seconds": 80.8876336000103,
     "limitations": [
         "Curated demo, not full dataset accuracy.",
         "Only same-index pairs are treated as relevant.",

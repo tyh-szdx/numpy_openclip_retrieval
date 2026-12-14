@@ -1,4 +1,3 @@
-
 # NumPy OpenCLIP ViT-B-32
 
 基于 NumPy 的 OpenCLIP 图文双向检索系统
@@ -216,7 +215,7 @@ numpy-openclip-retrieval/
 
 安装依赖：
 
-```bash
+```powershell
 python -m pip install -r requirements.txt
 ```
 
@@ -224,21 +223,90 @@ python -m pip install -r requirements.txt
 
 项目使用提供的 OpenCLIP 模型参数和官方演示数据。
 
-运行前，需要将具有合法使用权限的课程资源放置在以下位置：
+### 5.1 Git LFS 模型权重获取
+
+本项目使用 Git LFS 管理大型模型参数文件 `openclip.npz`。
+
+该文件实际大小约为 613 MB。由于文件较大，GitHub 使用 Git LFS 存储其实际内容，普通 Git 仓库中保存的是对应的 LFS 指针信息。
+
+首次获取项目时，需要确保本机已安装 Git LFS。
+
+**步骤一：安装 Git LFS**
+
+请先安装 Git LFS 客户端：
+
+https://git-lfs.com/
+
+安装完成后，在 PowerShell 中执行：
+
+```powershell
+git lfs install
+```
+
+**步骤二：克隆项目**
+
+```powershell
+git clone https://github.com/tyh-szdx/numpy_openclip_retrieval.git
+
+cd numpy_openclip_retrieval
+```
+
+**步骤三：下载模型权重**
+
+```powershell
+git lfs pull
+```
+
+**步骤四：检查模型文件**
+
+```powershell
+Get-Item .\openclip.npz | Select-Object Name, Length
+
+git lfs ls-files
+
+git lfs fsck
+```
+
+确认 `openclip.npz` 已下载为完整模型文件。
+
+注意：
+
+- `openclip.npz` 实际大小约为 613 MB；
+- 如果文件只有约 134 字节，说明当前获取的可能只是 Git LFS 指针，而非实际模型权重；
+- 遇到这种情况，应检查 Git LFS 安装及下载状态，并重新执行 `git lfs pull`；
+- `git lfs fsck` 用于检查本地 Git LFS 对象完整性。
+
+**如果已经克隆过项目：**
+
+不需要重新克隆，只需要在项目根目录执行：
+
+```powershell
+git lfs install
+git lfs pull
+```
+
+### 5.2 官方演示数据
+
+运行前，需要确认项目中存在以下文件：
 
 ```text
 openclip.npz
-demo_data/cases.json
-demo_data/reference.npz
-demo_data/images/
+data.csv
+demo_data/
+├── cases.json
+├── reference.npz
+├── rebuild.py
+├── README.md
+└── images/
 ```
 
 其中：
 
-- openclip.npz：教师提供的模型参数及相关资源；
-- cases.json：官方测试样例及图文配对信息；
-- reference.npz：教师 FP32 参考结果；
-- images/：官方演示图像。
+- `openclip.npz`：教师提供的模型参数及相关资源；
+- `data.csv`：新闻相关元数据及图片哈希清单；
+- `cases.json`：官方测试样例及图文配对信息；
+- `reference.npz`：教师 FP32 参考结果；
+- `images/`：官方演示图像。
 
 官方演示数据包含 10 组图文配对样本。
 
@@ -250,18 +318,25 @@ demo_data/images/
 | text_embeddings | (10, 512) |
 | tokens | (10, 77) |
 
-教师提供的 data.csv 包含 20,000 条新闻相关元数据记录，包括图像路径、图像 URL、标题、摘要、Caption、主题及哈希校验信息。该文件是元数据清单，不代表本地已经保存了全部 20,000 张原始图片。
+教师提供的 `data.csv` 包含 20,000 条新闻相关元数据记录，包括图像路径、图像 URL、标题、摘要、Caption、主题及哈希校验信息。
 
-当前项目目录中保留了 10 张官方演示图片、cases.json 和教师提供的 reference.npz。10 张图片均已依据 data.csv 中对应记录的 SHA-256 值完成校验。完整原始图像库及教师全量检索特征文件目前未提供或未在本地找到，因此本项目的正式数值验证和检索评估仍限定在这 10 组官方演示样本范围内。
+该文件是元数据清单，不代表本地已经保存了全部 20,000 张原始图片。
+
+当前项目目录中保留了 10 张官方演示图片、`cases.json` 和教师提供的 `reference.npz`。10 张图片均已依据 `data.csv` 中对应记录的 SHA-256 值完成校验。
+
+完整原始图像库及教师全量检索特征文件目前未提供或未在本地找到，因此本项目的正式数值验证和检索评估仍限定在这 10 组官方演示样本范围内。
 
 如需检查或恢复演示图片，可在项目根目录执行：
 
 ```powershell
 python demo_data/rebuild.py --help
+
 python demo_data/rebuild.py
 ```
 
-`demo_data/rebuild.py` 的当前版本只恢复缺失的演示图片，并使用 `data.csv` 中的 SHA-256 值进行完整性校验；它会保留已有的 `demo_data/cases.json` 和 `demo_data/reference.npz`，不会重新生成或覆盖这两个文件。正常情况下，已有的 10 张图片均通过校验时，脚本不会重新下载图片。
+`demo_data/rebuild.py` 的当前版本只恢复缺失的演示图片，并使用 `data.csv` 中的 SHA-256 值进行完整性校验；它会保留已有的 `demo_data/cases.json` 和 `demo_data/reference.npz`，不会重新生成或覆盖这两个文件。
+
+正常情况下，已有的 10 张图片均通过校验时，脚本不会重新下载图片。
 
 ## 6. 快速开始
 
@@ -269,15 +344,17 @@ python demo_data/rebuild.py
 
 ### 6.1 官方测试
 
-```bash
+```powershell
 python test.py --check
 ```
 
-该命令验证图像特征、文本特征、Token 序列、CLIP Loss 以及教师提供的双向检索样例。当前验证集为 10 组官方精选样例（Text-to-Image 5 组、Image-to-Text 5 组），通过结果不代表完整数据集准确率。
+该命令验证图像特征、文本特征、Token 序列、CLIP Loss 以及教师提供的双向检索样例。
+
+当前验证集为 10 组官方精选样例（Text-to-Image 5 组、Image-to-Text 5 组），通过结果不代表完整数据集准确率。
 
 ### 6.2 文本检索图像
 
-```bash
+```powershell
 python test.py --text "ice cream" --output results/official
 ```
 
@@ -285,7 +362,7 @@ python test.py --text "ice cream" --output results/official
 
 ### 6.3 图像检索文本
 
-```bash
+```powershell
 python test.py --image demo_data/images/n24_0001e992-dc11-5150-88f8-950f63d314c1.jpg --output results/official
 ```
 
@@ -293,7 +370,7 @@ python test.py --image demo_data/images/n24_0001e992-dc11-5150-88f8-950f63d314c1
 
 ### 6.4 数值精度验证
 
-```bash
+```powershell
 python scripts/numerical_validation.py
 ```
 
@@ -305,7 +382,7 @@ results/numerical/
 
 ### 6.5 双向检索评估
 
-```bash
+```powershell
 python scripts/retrieval_evaluation.py
 ```
 
@@ -420,11 +497,11 @@ results/retrieval/
 
 | 操作 | 平均耗时（ms） | 标准差（ms） |
 | --- | ---: | ---: |
-| 相似度矩阵计算 | 0.021187 | 0.013761 |
-| 文本检索图像排序 | 0.029419 | 0.037647 |
-| 图像检索文本排序 | 0.024006 | 0.029138 |
+| 相似度矩阵计算 | 0.037765 | 0.043187 |
+| 文本检索图像排序 | 0.050749 | 0.037873 |
+| 图像检索文本排序 | 0.036349 | 0.016278 |
 
-本次检索评估的模型加载及样本编码耗时为 122.1439 秒，总耗时为 122.42 秒。
+本次检索评估的模型加载及样本编码耗时为 80.5057 秒，总耗时为 80.89 秒。
 
 矩阵计算和排序耗时不包含模型加载、图像预处理及 Transformer 特征提取，不能直接作为端到端检索延迟。
 
@@ -459,6 +536,17 @@ results/retrieval/
 results/logs/final_test_log.txt
 ```
 
+### 实验图表
+
+```text
+results/figures/
+├── clip_architecture.png
+├── official_check.png
+├── retrieval_examples.png
+├── similarity_distribution.png
+└── similarity_heatmap.png
+```
+
 实验脚本能够自动生成对应的结构化结果文件，便于复现、检查及课程报告分析。
 
 ## 10. 项目局限性
@@ -469,7 +557,6 @@ results/logs/final_test_log.txt
 4. 完整原始图像库及教师全量检索特征文件缺失，因此未完成全量数据集检索验证。
 5. NumPy CPU 推理速度受硬件配置、线程设置及计算环境影响。
 6. 当前检索结果不能直接推断模型在大规模数据集上的泛化性能。
-
 
 ## 11. 参考资料
 
